@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ANUBIS Core" width="100%" />
+  <img src="assets/banner.png" alt="ANUBIS Core" width="100%" />
 </p>
 
 <h1 align="center">ANUBIS Core</h1>
