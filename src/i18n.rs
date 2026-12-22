@@ -70,7 +70,7 @@ static EN: Strings = Strings {
     lang_set: "✅ Language updated.",
     voice_set: "✅ Voice set.",
     tts_fail: "❌ Speech generation failed. Try again.",
-    brain_off: "🧠 AI brain not configured (set ANUBIS_LLM_URL).",
+    brain_off: "🧠 AI brain not configured (set ANUBIS_BRAIN_PROVIDER).",
     reset_done: "🧠 Conversation memory cleared.",
     no_voice_data: "ℹ️ No last reply to speak. Ask something first with /ask.",
     unknown_command: "❓ <b>Unknown command.</b> Here's what I can do:",

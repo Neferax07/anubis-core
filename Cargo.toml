@@ -2,11 +2,11 @@
 name = "anubis"
 version = "2.1.0"
 edition = "2021"
-description = "ANUBIS Voice Teacher — local-first, open-source, bare-metal multilingual voice AI teacher in Rust (Telegram bot + streaming WebSocket + Noxis Core + Piper/Kokoro TTS)"
+description = "ANUBIS Core — local-first Rust voice engine: realistic multilingual TTS, Whisper transcription, Telegram + streaming WebSocket, local/Codex/Claude Code brain providers, no hosted LLM"
 license = "MIT"
-repository = "https://github.com/mastergeeky1-cloud/anubis-core"
+repository = "https://github.com/Neferax07/anubis-core"
 readme = "README.md"
-keywords = ["telegram", "voice", "tts", "ai", "bot", "webhook", "websocket"]
+keywords = ["voice", "tts", "whisper", "telegram", "websocket"]
 categories = ["command-line-utilities", "multimedia::audio"]
 
 [[bin]]

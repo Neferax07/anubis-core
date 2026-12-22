@@ -185,6 +185,34 @@ pub const VOICES: &[VoiceMeta] = &[
         name: "Faber",
         gender: "male",
     },
+    // ── Realistic local sidecar presets (XTTS-v2 / Chatterbox class) ─────
+    // Served only when ANUBIS_REALISTIC_TTS_URL points at the user's local
+    // sidecar with a reference recording they own. Piper stays the fast
+    // fallback (see fallback_voice_id).
+    VoiceMeta {
+        id: "ar_EG-rough-deep-male",
+        lang: "ar",
+        name: "Rough Deep Male (Egyptian, realistic)",
+        gender: "male",
+    },
+    VoiceMeta {
+        id: "ar_EG-warm-male",
+        lang: "ar",
+        name: "Warm Male (Egyptian, realistic)",
+        gender: "male",
+    },
+    VoiceMeta {
+        id: "ar_EG-warm-female",
+        lang: "ar",
+        name: "Warm Female (Egyptian, realistic)",
+        gender: "female",
+    },
+    VoiceMeta {
+        id: "en_US-rough-deep-male",
+        lang: "en",
+        name: "Rough Deep Male (realistic)",
+        gender: "male",
+    },
     // ── Kokoro (Apache-2.0) local neural TTS — full catalogue ─────────────
     // American English — female
     VoiceMeta {
@@ -410,6 +438,18 @@ pub fn default_for_lang(lang: &str) -> &'static str {
     best_voice_for_lang(lang)
 }
 
+/// Fast Piper fallback for a realistic-sidecar preset, used by the router
+/// when the sidecar is down so the teacher still speaks.
+pub fn fallback_voice_id(voice_id: &str) -> Option<&'static str> {
+    match voice_id {
+        "ar_EG-rough-deep-male" | "ar_EG-warm-male" | "ar_EG-warm-female" => {
+            Some("ar_JO-kareem-medium")
+        }
+        "en_US-rough-deep-male" => Some("en_US-ryan-high"),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -452,6 +492,21 @@ mod tests {
                 "best voice {best} for lang {lang} is not in catalogue"
             );
         }
+    }
+
+    #[test]
+    fn realistic_presets_have_piper_fallbacks() {
+        for id in [
+            "ar_EG-rough-deep-male",
+            "ar_EG-warm-male",
+            "ar_EG-warm-female",
+            "en_US-rough-deep-male",
+        ] {
+            assert!(find(id).is_some(), "missing preset {id}");
+            let fb = fallback_voice_id(id).expect("fallback");
+            assert!(find(fb).is_some(), "fallback {fb} not in catalogue");
+        }
+        assert_eq!(fallback_voice_id("ar_JO-kareem-medium"), None);
     }
 
     #[test]

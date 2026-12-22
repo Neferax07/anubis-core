@@ -35,33 +35,43 @@ async fn main() -> Result<()> {
     let database = db::Database::open(&cfg.database.path, cfg.database.pool_max)?;
     let database = Arc::new(database);
 
-    // TTS router: Piper (CPU) + Kokoro (local sidecar, CPU). Both permissive-licensed.
-    let piper = tts::PiperTts::new(cfg.tts.piper_binary.clone(), cfg.tts.voices_dir.clone());
-    let mut engines: Vec<Box<dyn tts::engine::TtsEngine>> = vec![Box::new(piper)];
+    // TTS router, best voice first: realistic local sidecar (XTTS-v2 /
+    // Chatterbox class, Arabic-capable) -> Kokoro -> Piper (fast CPU
+    // fallback). Every engine is local; no hosted TTS.
+    let mut engines: Vec<Box<dyn tts::engine::TtsEngine>> = Vec::new();
+    let mut engine_names: Vec<&str> = Vec::new();
+    if !cfg.tts.realistic_url.trim().is_empty() {
+        engines.push(Box::new(tts::realistic::RealisticTts::new(
+            cfg.tts.realistic_url.clone(),
+            cfg.tts.realistic_model.clone(),
+        )));
+        engine_names.push("realistic");
+    }
     if !cfg.tts.kokoro_url.trim().is_empty() {
         engines.push(Box::new(tts::kokoro::KokoroTts::new(
             cfg.tts.kokoro_url.clone(),
         )));
+        engine_names.push("kokoro");
     }
+    engines.push(Box::new(tts::PiperTts::new(
+        cfg.tts.piper_binary.clone(),
+        cfg.tts.voices_dir.clone(),
+    )));
+    engine_names.push("piper");
     let tts_router = Arc::new(tts::router::TtsRouter::new(engines));
-    info!(
-        "TTS engines loaded: piper{}",
-        if cfg.tts.kokoro_url.trim().is_empty() {
-            ""
-        } else {
-            " + kokoro"
-        }
-    );
+    info!("TTS engines loaded: {}", engine_names.join(" + "));
 
-    // Noxis Core — local LLM teacher brain (llama.cpp / ollama compatible).
+    // Noxis Core brain: local endpoint or the user's own locally
+    // signed-in agent CLI (Codex / Claude Code / custom). No hosted LLM.
     let noxis = Arc::new(noxis::NoxisCore::new(cfg.llm.clone()));
     info!(
-        "Noxis Core LLM: {}",
+        "Noxis Core brain: {} ({})",
         if noxis.enabled() {
             "enabled"
         } else {
-            "disabled (set ANUBIS_LLM_URL)"
-        }
+            "disabled"
+        },
+        noxis.provider().label()
     );
 
     let audio = Arc::new(audio::AudioProcessor::new(&cfg.audio.output_dir)?);
