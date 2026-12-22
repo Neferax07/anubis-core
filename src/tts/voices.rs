@@ -439,7 +439,7 @@ pub fn default_for_lang(lang: &str) -> &'static str {
 }
 
 /// Fast Piper fallback for a realistic-sidecar preset, used by the router
-/// when the sidecar is down so the teacher still speaks.
+/// when the sidecar is down so the engine still speaks.
 pub fn fallback_voice_id(voice_id: &str) -> Option<&'static str> {
     match voice_id {
         "ar_EG-rough-deep-male" | "ar_EG-warm-male" | "ar_EG-warm-female" => {

@@ -30,8 +30,9 @@ locally signed-in agent CLI), and speaks back (realistic local TTS with
 fast fallbacks). There is **no hosted LLM option and no API key anywhere
 in the design** — in local mode, nothing leaves the machine.
 
-The reference application built on the engine is a multilingual voice
-teacher, but the engine itself is transport- and persona-agnostic: the
+The reference application built on the engine is a multilingual
+voice assistant (with an optional teacher mode), and the engine itself
+is transport- and persona-agnostic: the
 same core serves a Telegram bot and a real-time WebSocket protocol for
 web, desktop, and game clients.
 
@@ -66,7 +67,7 @@ web, desktop, and game clients.
   itself at `/dashboard`, with live engine status and a voice/text test
   panel wired to the real WebSocket protocol. See [Dashboard](#dashboard).
 - **Telegram surface** — commands, inline keyboards, per-user memory,
-  teacher mode, credits and Telegram Stars upgrade flow.
+  optional teacher mode, credits and Telegram Stars upgrade flow.
 - **Localized UI** — user-facing strings in 10 languages.
 - **Zero-setup Piper voices** — `scripts/download_voices.sh` fetches the
   catalog models.
@@ -158,7 +159,7 @@ to `ANUBIS_WS_BIND` (default `127.0.0.1:7600`).
 | `/speak <text>` | Hear text spoken aloud in your voice |
 | `/voices` | Browse and pick a voice |
 | `/lang` | Change language — auto-switches your voice |
-| `/teacher on\|off\|status` | Toggle teacher mode |
+| `/teacher on\|off\|status` | Toggle optional teacher mode |
 | `/reset` | Clear conversation memory |
 | `/credits` | Check credits and daily quota |
 | `/upgrade` | Buy more credits with Telegram Stars |

@@ -1,9 +1,8 @@
 //! Message / command / callback handlers.
 //!
-//! ANUBIS Core reference application (voice-teacher bot) — the
-//! user-facing surface is intentionally small and focused: ask your
-//! teacher, hear it speak, pick a voice + language, and toggle
-//! teacher mode.
+//! ANUBIS Core reference application — the user-facing surface is
+//! intentionally small and focused: ask the engine, hear it speak,
+//! pick a voice + language, and optionally toggle teacher mode.
 
 use super::{keyboards, AppState, PendingAction, PromptKind};
 use crate::bot::commands::Command;
@@ -45,7 +44,7 @@ pub async fn handle_command(
 }
 
 /// Entry point for a plain text message. Unknown slash commands get a
-/// "command not found" reply; otherwise text goes to the teacher.
+/// "command not found" reply; otherwise text goes to the engine.
 pub async fn handle_message(bot: Bot, msg: Message, st: AppState) -> anyhow::Result<()> {
     let user_id = msg.from().map(|u| u.id.0 as i64).unwrap_or(0);
 
@@ -443,7 +442,7 @@ async fn cmd_mystats(bot: Bot, msg: Message, st: AppState) -> anyhow::Result<()>
 
 // ─── Core flows ─────────────────────────────────────────────────────────────
 
-/// Ask the teacher and reply as text with a "Listen" button.
+/// Ask the engine and reply as text with a "Listen" button.
 async fn do_ask(bot: &Bot, msg: &Message, st: &AppState, text: &str) -> anyhow::Result<()> {
     let user_id = msg.from().map(|u| u.id.0 as i64).unwrap_or(0);
     let lang = st.db.user_lang(user_id);

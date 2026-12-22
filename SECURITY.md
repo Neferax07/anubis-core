@@ -4,7 +4,7 @@ ANUBIS Core is a **local-first Rust voice engine**: realistic multilingual
 TTS, Whisper transcription, a Telegram surface, a streaming WebSocket
 transport, and an embedded operator dashboard. This document describes the
 current threat model and the controls actually implemented in the code. It
-replaces the old "Voice Teacher" policy, which no longer matches the engine.
+covers the current local-first voice engine.
 
 ## Design principle: nothing leaves the machine by default
 

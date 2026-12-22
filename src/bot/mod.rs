@@ -64,12 +64,12 @@ pub async fn run(state: AppState) -> anyhow::Result<()> {
     let bot = Bot::new(state.config.telegram.token.clone());
     use teloxide::types::BotCommand;
     let menu_commands = vec![
-        BotCommand::new("start", "🎓 Start the voice teacher"),
-        BotCommand::new("ask", "🧠 Ask your teacher a question"),
+        BotCommand::new("start", "🐺 Start ANUBIS Core"),
+        BotCommand::new("ask", "🧠 Ask ANUBIS a question"),
         BotCommand::new("speak", "🔊 Hear text spoken aloud"),
         BotCommand::new("voices", "🎙 Choose a voice"),
         BotCommand::new("lang", "🌐 Change language"),
-        BotCommand::new("teacher", "🎓 Toggle teacher mode (on|off|status)"),
+        BotCommand::new("teacher", "🎓 Toggle optional teacher mode (on|off|status)"),
         BotCommand::new("reset", "🔄 Clear conversation memory"),
         BotCommand::new("credits", "⭐ Your credits"),
         BotCommand::new("upgrade", "💳 Buy credits with Telegram Stars"),

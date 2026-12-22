@@ -7,7 +7,7 @@ use std::path::PathBuf;
 /// Engines that claim the voice are tried in order; if one fails (for
 /// example the realistic sidecar is not running) the next engine gets its
 /// chance, and realistic presets finally fall back to their fast Piper
-/// voice so the teacher still speaks.
+/// voice so the engine still speaks.
 pub struct TtsRouter {
     engines: Vec<Box<dyn TtsEngine>>,
 }

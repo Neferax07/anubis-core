@@ -1,5 +1,6 @@
 /// User-facing strings for the ANUBIS Core reference application
-/// (the multilingual voice-teacher bot built on the engine).
+/// (the multilingual reference bot built on the engine; teacher mode
+/// is an optional persona, not the product identity).
 pub struct Strings {
     // Core
     pub welcome: &'static str,
@@ -13,7 +14,7 @@ pub struct Strings {
     pub no_voice_data: &'static str,
     pub unknown_command: &'static str,
 
-    // Teacher mode
+    // Optional teacher mode
     pub teacher_on: &'static str,
     pub teacher_off: &'static str,
     pub teacher_status_on: &'static str,
@@ -65,8 +66,8 @@ pub fn get(lang: &str) -> &'static Strings {
 }
 
 static EN: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS Voice Teacher</b>\n\nYour multilingual AI language teacher.\n\n• Ask questions in any language\n• Hear your teacher speak back\n• Learn English, Arabic, Italian + more\n• Teacher mode: exercises, feedback, Socratic dialogue\n\n👇 Pick your language to begin:",
-    help: "<b>Commands</b>\n\n/ask <i>[text]</i> — Ask your teacher\n/speak <i>[text]</i> — Hear speech\n/voices — Choose a voice\n/lang — Change language\n/teacher <i>on|off</i> — Toggle teacher mode\n/reset — Reset conversation\n\n💡 Or just tap a button below!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nYour local-first voice engine.\n\n• Ask questions in any language\n• Hear realistic voices speak back\n• 10 languages, running on your own machine\n• Optional teacher mode: exercises, feedback, Socratic dialogue\n\n👇 Pick your language to begin:",
+    help: "<b>Commands</b>\n\n/ask <i>[text]</i> — Ask ANUBIS\n/speak <i>[text]</i> — Hear speech\n/voices — Choose a voice\n/lang — Change language\n/teacher <i>on|off</i> — Toggle optional teacher mode\n/reset — Reset conversation\n\n💡 Or just tap a button below!",
     choose_lang: "🌐 Select your language:",
     lang_set: "✅ Language updated.",
     voice_set: "✅ Voice set.",
@@ -82,8 +83,8 @@ static EN: Strings = Strings {
     teacher_status_off: "🎓 Teacher mode: <b>OFF</b>",
     teacher_usage: "Usage: /teacher on|off",
 
-    menu_header: "🎓 <b>ANUBIS — Voice Teacher</b>\nChoose an action:",
-    btn_ask: "🧠 Ask Teacher",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nChoose an action:",
+    btn_ask: "🧠 Ask ANUBIS",
     btn_speak: "🔊 Speak",
     btn_voices: "🎙 Voices",
     btn_lang: "🌐 Language",
@@ -96,7 +97,7 @@ static EN: Strings = Strings {
     loading_think: "🧠 Thinking…",
     loading_synth: "Synthesizing voice…",
 
-    voices_header: "🎙 <b>Available Voices</b>\n\nTap a voice to select it as your teacher's voice:",
+    voices_header: "🎙 <b>Available Voices</b>\n\nTap a voice to select it as the engine's voice:",
     listen_hint: "🔊 Tap a voice to hear it",
     credits_info: "⭐ Your credits: <b>{credits}</b>
 📅 Daily usage: <b>{used}/3</b> free",
@@ -110,8 +111,8 @@ static EN: Strings = Strings {
 };
 
 static AR: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — معلم الصوت</b>\n\nمعلمك الذكي متعدد اللغات.\n\n• اسأل أسئلة بأي لغة\n• اسمع المعلم يتكلم\n• تعلم الإنجليزية والعربية والإيطالية والمزيد\n• وضع المعلم: تمارين، ملاحظات، حوار سقراطي\n\n👇 اختر لغتك للبدء:",
-    help: "<b>الأوامر</b>\n\n/ask <i>[&lt;سؤال&gt;]</i> — اسأل المعلم\n/speak <i>[&lt;نص&gt;]</i> — اسمع كلاماً\n/voices — اختر صوتاً\n/lang — غيّر اللغة\n/teacher <i>[on|off]</i> — تبديل وضع المعلم\n/reset — مسح المحادثة\n\n💡 أو اضغط الأزرار أدناه!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nمحركك الصوتي المحلي أولًا.\n\n• اسأل بأي لغة\n• اسمع أصواتًا واقعية ترد عليك\n• 10 لغات، يعمل على جهازك\n• وضع معلم اختياري: تمارين وملاحظات وحوار سقراطي\n\n👇 اختر لغتك للبدء:",
+    help: "<b>الأوامر</b>\n\n/ask <i>[&lt;سؤال&gt;]</i> — اسأل ANUBIS\n/speak <i>[&lt;نص&gt;]</i> — اسمع كلاماً\n/voices — اختر صوتاً\n/lang — غيّر اللغة\n/teacher <i>[on|off]</i> — تبديل وضع المعلم الاختياري\n/reset — مسح المحادثة\n\n💡 أو اضغط الأزرار أدناه!",
     choose_lang: "🌐 اختر لغتك:",
     lang_set: "✅ تم تحديث اللغة.",
     voice_set: "✅ تم تعيين الصوت.",
@@ -126,8 +127,8 @@ static AR: Strings = Strings {
     teacher_status_off: "🎓 وضع المعلم: <b>مطفأ</b>",
     teacher_usage: "الاستخدام: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — معلم الصوت</b>\nاختر إجراءً:",
-    btn_ask: "🧠 اسأل المعلم",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nاختر إجراءً:",
+    btn_ask: "🧠 اسأل ANUBIS",
     btn_speak: "🔊 تحدث",
     btn_voices: "🎙 الأصوات",
     btn_lang: "🌐 اللغة",
@@ -140,7 +141,7 @@ static AR: Strings = Strings {
     loading_think: "🧠 يفكر…",
     loading_synth: "… جاري توليد الصوت",
 
-    voices_header: "🎙 <b>الأصوات المتاحة</b>\n\nاضغط على صوت لاختياره كصوت المعلم:",
+    voices_header: "🎙 <b>الأصوات المتاحة</b>\n\nاضغط على صوت لاختياره كصوت المحرك:",
     listen_hint: "🔊 اضغط على صوت لسماعه",
     credits_info: "⭐ رصيدك: <b>{credits}</b>
 📅 الاستخدام اليومي: <b>{used}/3</b> مجاني",
@@ -155,8 +156,8 @@ static AR: Strings = Strings {
 };
 
 static IT: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Insegnante Vocale</b>\n\nIl tuo insegnante di lingue AI multilingue.\n\n• Fai domande in qualsiasi lingua\n• Ascolta l'insegnante parlare\n• Impara inglese, arabo, italiano e altro\n• Modalità insegnante: esercizi, feedback, dialogo socratico\n\n👇 Scegli la tua lingua per iniziare:",
-    help: "<b>Comandi</b>\n\n/ask <i>[&lt;testo&gt;]</i> — Chiedi all'insegnante\n/speak <i>[&lt;testo&gt;]</i> — Ascolta un parlato\n/voices — Scegli una voce\n/lang — Cambia lingua\n/teacher <i>[on|off]</i> — Attiva/disattiva modalità insegnante\n/reset — Resetta conversazione\n\n💡 O tocca un pulsante qui sotto!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nIl tuo motore vocale local-first.\n\n• Fai domande in qualsiasi lingua\n• Ascolta voci realistiche rispondere\n• 10 lingue, sulla tua macchina\n• Modalità insegnante opzionale: esercizi, feedback, dialogo socratico\n\n👇 Scegli la tua lingua per iniziare:",
+    help: "<b>Comandi</b>\n\n/ask <i>[&lt;testo&gt;]</i> — Chiedi ad ANUBIS\n/speak <i>[&lt;testo&gt;]</i> — Ascolta un parlato\n/voices — Scegli una voce\n/lang — Cambia lingua\n/teacher <i>[on|off]</i> — Attiva/disattiva modalità insegnante opzionale\n/reset — Resetta conversazione\n\n💡 O tocca un pulsante qui sotto!",
     choose_lang: "🌐 Seleziona la lingua:",
     lang_set: "✅ Lingua aggiornata.",
     voice_set: "✅ Voce impostata.",
@@ -171,7 +172,7 @@ static IT: Strings = Strings {
     teacher_status_off: "🎓 Modalità insegnante: <b>OFF</b>",
     teacher_usage: "Uso: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Insegnante Vocale</b>\nScegli un'azione:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nScegli un'azione:",
     btn_ask: "🧠 Chiedi",
     btn_speak: "🔊 Parla",
     btn_voices: "🎙 Voci",
@@ -185,7 +186,7 @@ static IT: Strings = Strings {
     loading_think: "🧠 Sto pensando…",
     loading_synth: "… Sintesi vocale in corso",
 
-    voices_header: "🎙 <b>Voci Disponibili</b>\n\nTocca una voce per impostarla come voce dell'insegnante:",
+    voices_header: "🎙 <b>Voci Disponibili</b>\n\nTocca una voce per impostarla come voce del motore:",
     listen_hint: "🔊 Tocca una voce per ascoltarla",
     credits_info: "⭐ I tuoi crediti: <b>{credits}</b>
 📅 Uso giornaliero: <b>{used}/3</b> gratuiti",
@@ -200,8 +201,8 @@ static IT: Strings = Strings {
 };
 
 static FR: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Professeur Vocal</b>\n\nTon professeur de langues IA multilingue.\n\n• Pose des questions dans n'importe quelle langue\n• Écoute ton professeur parler\n• Apprends anglais, arabe, italien et plus\n• Mode prof: exercices, corrections, dialogue socratique\n\n👇 Choisis ta langue pour commencer :",
-    help: "<b>Commandes</b>\n\n/ask <i>[&lt;texte&gt;]</i> — Demande au prof\n/speak <i>[&lt;texte&gt;]</i> — Écute la parole\n/voices — Choisis une voce\n/lang — Change de langue\n/teacher <i>[on|off]</i> — Active le mode prof\n/reset — Réinitialise la conversation\n\n💡 Ou touche un bouton ci-dessous !",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nTon moteur vocal local-first.\n\n• Pose des questions dans n\'importe quelle langue\n• Écoute des voix réalistes te répondre\n• 10 langues, sur ta propre machine\n• Mode prof optionnel : exercices, corrections, dialogue socratique\n\n👇 Choisis ta langue pour commencer :",
+    help: "<b>Commandes</b>\n\n/ask <i>[&lt;texte&gt;]</i> — Demande à ANUBIS\n/speak <i>[&lt;texte&gt;]</i> — Écute la parole\n/voices — Choisis une voce\n/lang — Change de langue\n/teacher <i>[on|off]</i> — Active le mode prof optionnel\n/reset — Réinitialise la conversation\n\n💡 Ou touche un bouton ci-dessous !",
     choose_lang: "🌐 Choisissez votre langue :",
     lang_set: "✅ Langue mise à jour.",
     voice_set: "✅ Voix définie.",
@@ -216,7 +217,7 @@ static FR: Strings = Strings {
     teacher_status_off: "🎓 Mode prof : <b>OFF</b>",
     teacher_usage: "Usage : <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Professeur Vocal</b>\nChoisissez :",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nChoisissez :",
     btn_ask: "🧠 Demander",
     btn_speak: "🔊 Parler",
     btn_voices: "🎙 Voix",
@@ -245,8 +246,8 @@ static FR: Strings = Strings {
 };
 
 static ES: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Profesor de Voz</b>\n\nTu profesor de idiomas IA multilingüe.\n\n• Pregunta en cualquier idioma\n• Escucha a tu profesor hablar\n• Aprende inglés, árabe, italiano y más\n• Modo profesor: ejercicios, retroalimentación, diálogo socrático\n\n👇 Elige tu idioma para empezar:",
-    help: "<b>Comandos</b>\n\n/ask <i>[&lt;texto&gt;]</i> — Pregúntale al profesor\n/speak <i>[&lt;texto&gt;]</i> — Escucha el habla\n/voices — Elige una voz\n/lang — Cambia idioma\n/teacher <i>[on|off]</i> — Activa modo profesor\n/reset — Reinicia conversación\n\n💡 ¡O toca un botón abajo!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nTu motor de voz local-first.\n\n• Pregunta en cualquier idioma\n• Escucha voces realistas responderte\n• 10 idiomas, en tu propia máquina\n• Modo profesor opcional: ejercicios, retroalimentación, diálogo socrático\n\n👇 Elige tu idioma para empezar:",
+    help: "<b>Comandos</b>\n\n/ask <i>[&lt;texto&gt;]</i> — Pregúntale a ANUBIS\n/speak <i>[&lt;texto&gt;]</i> — Escucha el habla\n/voices — Elige una voz\n/lang — Cambia idioma\n/teacher <i>[on|off]</i> — Activa el modo profesor opcional\n/reset — Reinicia conversación\n\n💡 ¡O toca un botón abajo!",
     choose_lang: "🌐 Selecciona tu idioma:",
     lang_set: "✅ Idioma actualizado.",
     voice_set: "✅ Voz establecida.",
@@ -261,7 +262,7 @@ static ES: Strings = Strings {
     teacher_status_off: "🎓 Modo profesor: <b>OFF</b>",
     teacher_usage: "Uso: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Profesor de Voz</b>\nElige:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nElige:",
     btn_ask: "🧠 Preguntar",
     btn_speak: "🔊 Hablar",
     btn_voices: "🎙 Voces",
@@ -290,8 +291,8 @@ static ES: Strings = Strings {
 };
 
 static DE: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Sprachlehrer</b>\n\nDein mehrsprachiger KI-Sprachlehrer.\n\n• Stelle Fragen in jeder Sprache\n• Höre deinen Lehrer sprechen\n• Lerne Englisch, Arabisch, Italienisch und mehr\n• Lehrer-Modus: Übungen, Feedback, sokratischer Dialog\n\n👇 Wähle deine Sprache zum Starten:",
-    help: "<b>Befehle</b>\n\n/ask <i>[&lt;Text&gt;]</i> — Frage den Lehrer\n/speak <i>[&lt;Text&gt;]</i> — Sprache hören\n/voices — Stimme wählen\n/lang — Sprache ändern\n/teacher <i>[on|off]</i> — Lehrer-Modus\n/reset — Gespräch zurücksetzen\n\n💡 Oder tippe eine Schaltfläche!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nDeine lokale Sprach-Engine (local-first).\n\n• Stelle Fragen in jeder Sprache\n• Höre realistische Stimmen antworten\n• 10 Sprachen, auf deiner eigenen Maschine\n• Optionaler Lehrer-Modus: Übungen, Feedback, sokratischer Dialog\n\n👇 Wähle deine Sprache zum Starten:",
+    help: "<b>Befehle</b>\n\n/ask <i>[&lt;Text&gt;]</i> — Frage ANUBIS\n/speak <i>[&lt;Text&gt;]</i> — Sprache hören\n/voices — Stimme wählen\n/lang — Sprache ändern\n/teacher <i>[on|off]</i> — Optionaler Lehrer-Modus\n/reset — Gespräch zurücksetzen\n\n💡 Oder tippe eine Schaltfläche!",
     choose_lang: "🌐 Wähle deine Sprache:",
     lang_set: "✅ Sprache aktualisiert.",
     voice_set: "✅ Stimme gesetzt.",
@@ -306,7 +307,7 @@ static DE: Strings = Strings {
     teacher_status_off: "🎓 Lehrer-Modus: <b>AUS</b>",
     teacher_usage: "Verwendung: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Sprachlehrer</b>\nWähle:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nWähle:",
     btn_ask: "🧠 Frage stellen",
     btn_speak: "🔊 Sprechen",
     btn_voices: "🎙 Stimmen",
@@ -335,8 +336,8 @@ static DE: Strings = Strings {
 };
 
 static RU: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Голосовой Учитель</b>\n\nТвой многоязычный ИИ-учитель языков.\n\n• Задавай вопросы на любом языке\n• Слушай учителя\n• Учи английский, арабский, итальянский и ещё\n• Режим учителя: упражнения, обратная связь, сократический диалог\n\n👇 Выбери язык для начала:",
-    help: "<b>Команды</b>\n\n/ask <i>[&lt;текст&gt;]</i> — Спроси учителя\n/speak <i>[&lt;текст&gt;]</i> — Услышь речь\n/voices — Выбери голос\n/lang — Смени язык\n/teacher <i>[on|off]</i> — Режим учителя\n/reset — Сбросить диалог\n\n💡 Или нажми кнопку!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nТвой локальный голосовой движок (local-first).\n\n• Задавай вопросы на любом языке\n• Слушай реалистичные голоса в ответ\n• 10 языков, на твоей машине\n• Опциональный режим учителя: упражнения, обратная связь, сократический диалог\n\n👇 Выбери язык для начала:",
+    help: "<b>Команды</b>\n\n/ask <i>[&lt;текст&gt;]</i> — Спроси ANUBIS\n/speak <i>[&lt;текст&gt;]</i> — Услышь речь\n/voices — Выбери голос\n/lang — Смени язык\n/teacher <i>[on|off]</i> — Опциональный режим учителя\n/reset — Сбросить диалог\n\n💡 Или нажми кнопку!",
     choose_lang: "🌐 Выберите язык:",
     lang_set: "✅ Язык обновлён.",
     voice_set: "✅ Голос установлен.",
@@ -351,7 +352,7 @@ static RU: Strings = Strings {
     teacher_status_off: "🎓 Режим учителя: <b>ВЫКЛ</b>",
     teacher_usage: "Использование: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Голосовой Учитель</b>\nВыберите:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nВыберите:",
     btn_ask: "🧠 Спросить",
     btn_speak: "🔊 Говорить",
     btn_voices: "🎙 Голоса",
@@ -380,8 +381,8 @@ static RU: Strings = Strings {
 };
 
 static HI: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — वॉयस टीचर</b>\n\nआपका बहुभाषी AI भाषा शिक्षक।\n\n• किसी भी भाषा में प्रश्न पूछें\n• शिक्षक को बोलते सुनें\n• अंग्रेज़ी, अरबी, इतालवी + और सीखें\n• टीचर मोड: अभ्यास, फ़ीडबैक, सुकराती संवाद\n\n👇 शुरू करने के लिए अपनी भाषा चुनें:",
-    help: "<b>कमांड</b>\n\n/ask <i>[&lt;पाठ&gt;]</i> — शिक्षक से पूछें\n/speak <i>[&lt;पाठ&gt;]</i> — बोल सुनें\n/voices — आवाज़ चुनें\n/lang — भाषा बदलें\n/teacher <i>[on|off]</i> — टीचर मोड\n/reset — बातचीत रीसेट\n\n💡 या नीचे बटन दबाएँ!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nआपका local-first वॉयस इंजन।\n\n• किसी भी भाषा में प्रश्न पूछें\n• वास्तविक आवाज़ों में जवाब सुनें\n• 10 भाषाएँ, आपकी अपनी मशीन पर\n• वैकल्पिक टीचर मोड: अभ्यास, फ़ीडबैक, सुकराती संवाद\n\n👇 शुरू करने के लिए अपनी भाषा चुनें:",
+    help: "<b>कमांड</b>\n\n/ask <i>[&lt;पाठ&gt;]</i> — ANUBIS से पूछें\n/speak <i>[&lt;पाठ&gt;]</i> — बोल सुनें\n/voices — आवाज़ चुनें\n/lang — भाषा बदलें\n/teacher <i>[on|off]</i> — वैकल्पिक टीचर मोड\n/reset — बातचीत रीसेट\n\n💡 या नीचे बटन दबाएँ!",
     choose_lang: "🌐 अपनी भाषा चुनें:",
     lang_set: "✅ भाषा अपडेट।",
     voice_set: "✅ आवाज़ सेट।",
@@ -396,7 +397,7 @@ static HI: Strings = Strings {
     teacher_status_off: "🎓 टीचर मोड: <b>बंद</b>",
     teacher_usage: "उपयोग: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — वॉयस टीचर</b>\nचुनें:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nचुनें:",
     btn_ask: "🧠 पूछें",
     btn_speak: "🔊 बोलें",
     btn_voices: "🎙 आवाज़ें",
@@ -425,8 +426,8 @@ static HI: Strings = Strings {
 };
 
 static TR: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Sesli Öğretmen</b>\n\nÇok dilli yapay zeka dil öğretmeni.\n\n• Herhangi bir dille soru sor\n• Öğretmeninin konuştuğunu dinle\n• İngilizce, Arapça, İtalyanca ve daha fazlasını öğren\n• Öğretmen modu: alıştırmalar, geri bildirim, Sokratik diyalog\n\n👇 Başlamak için dilini seç:",
-    help: "<b>Komutlar</b>\n\n/ask <i>[&lt;metin&gt;]</i> — Öğretmene sor\n/speak <i>[&lt;metin&gt;]</i> — Konuşmayı dinle\n/voices — Ses seç\n/lang — Dil değiştir\n/teacher <i>[on|off]</i> — Öğretmen modu\n/reset — konuşmayı sıfırla\n\n💡 Ya da aşağıdaki düğmeye dokun!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nLocal-first ses motorun.\n\n• Herhangi bir dille soru sor\n• Gerçekçi seslerin yanıtını dinle\n• 10 dil, kendi makinende\n• İsteğe bağlı öğretmen modu: alıştırmalar, geri bildirim, Sokratik diyalog\n\n👇 Başlamak için dilini seç:",
+    help: "<b>Komutlar</b>\n\n/ask <i>[&lt;metin&gt;]</i> — ANUBIS'e sor\n/speak <i>[&lt;metin&gt;]</i> — Konuşmayı dinle\n/voices — Ses seç\n/lang — Dil değiştir\n/teacher <i>[on|off]</i> — İsteğe bağlı öğretmen modu\n/reset — konuşmayı sıfırla\n\n💡 Ya da aşağıdaki düğmeye dokun!",
     choose_lang: "🌐 Dilinizi seçin:",
     lang_set: "✅ Dil güncellendi.",
     voice_set: "✅ Ses ayarlandı.",
@@ -441,7 +442,7 @@ static TR: Strings = Strings {
     teacher_status_off: "🎓 Öğretmen modu: <b>KAPALI</b>",
     teacher_usage: "Kullanım: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Sesli Öğretmen</b>\nSeçin:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nSeçin:",
     btn_ask: "🧠 Sor",
     btn_speak: "🔊 Konuş",
     btn_voices: "🎙 Sesler",
@@ -470,8 +471,8 @@ static TR: Strings = Strings {
 };
 
 static PT: Strings = Strings {
-    welcome: "🎓 <b>ANUBIS — Professor de Voz</b>\n\nSeu professor de idiomas IA multilíngue.\n\n• Faça perguntas em qualquer idioma\n• Ouça seu professor falar\n• Aprenda inglês, árabe, italiano e mais\n• Modo professor: exercícios, feedback, diálogo socrático\n\n👇 Escolha seu idioma para começar:",
-    help: "<b>Comandos</b>\n\n/ask <i>[&lt;texto&gt;]</i> — Pergunte ao professor\n/speak <i>[&lt;texto&gt;]</i> — Ouça a fala\n/voices — Escolha uma voz\n/lang — Mude o idioma\n/teacher <i>[on|off]</i> — Modo professor\n/reset — Resetar conversa\n\n💡 Ou toque em um botão abaixo!",
+    welcome: "🐺 <b>ANUBIS Core</b>\n\nSeu motor de voz local-first.\n\n• Faça perguntas em qualquer idioma\n• Ouça vozes realistas responderem\n• 10 idiomas, na sua própria máquina\n• Modo professor opcional: exercícios, feedback, diálogo socrático\n\n👇 Escolha seu idioma para começar:",
+    help: "<b>Comandos</b>\n\n/ask <i>[&lt;texto&gt;]</i> — Pergunte ao ANUBIS\n/speak <i>[&lt;texto&gt;]</i> — Ouça a fala\n/voices — Escolha uma voz\n/lang — Mude o idioma\n/teacher <i>[on|off]</i> — Modo professor opcional\n/reset — Resetar conversa\n\n💡 Ou toque em um botão abaixo!",
     choose_lang: "🌐 Selecione seu idioma:",
     lang_set: "✅ Idioma atualizado.",
     voice_set: "✅ Voz definida.",
@@ -486,7 +487,7 @@ static PT: Strings = Strings {
     teacher_status_off: "🎓 Modo professor: <b>OFF</b>",
     teacher_usage: "Uso: <i>[/teacher on|off]</i>",
 
-    menu_header: "🎓 <b>ANUBIS — Professor de Voz</b>\nEscolha:",
+    menu_header: "🐺 <b>ANUBIS Core</b>\nEscolha:",
     btn_ask: "🧠 Perguntar",
     btn_speak: "🔊 Falar",
     btn_voices: "🎙 Vozes",

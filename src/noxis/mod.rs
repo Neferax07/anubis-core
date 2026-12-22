@@ -147,13 +147,13 @@ impl NoxisCore {
         out.push_str("\n\nAnswer with the reply text only. No preamble, no markdown fences.\n");
         for (role, content) in history {
             let who = if role == "assistant" {
-                "Teacher"
+                "Assistant"
             } else {
-                "Student"
+                "User"
             };
             out.push_str(&format!("\n{who}: {content}"));
         }
-        out.push_str(&format!("\nStudent: {user_text}\nTeacher:"));
+        out.push_str(&format!("\nUser: {user_text}\nAssistant:"));
         out
     }
 
@@ -226,13 +226,14 @@ impl NoxisCore {
         Ok(answer)
     }
 
-    /// System prompt for a given user language and teacher mode.
+    /// System prompt for a given user language; teacher mode is an
+    /// optional persona layered on the engine assistant.
     fn system_for(&self, lang: &str, teacher_mode: bool) -> String {
         let base = self.cfg.system_prompt.trim();
         let lang_instruction = format!("Respond in language code: {}.", lang);
 
         if teacher_mode {
-            // Teacher mode system prompt with multiple behaviors
+            // Optional teacher-mode persona with multiple behaviors
             format!(
                 "{}\n{}\n\n{}",
                 base,
@@ -456,7 +457,7 @@ mod tests {
         assert!(core.enabled());
         let history = vec![("user".to_string(), "earlier".to_string())];
         let answer = core.ask("hello", "en", &history, false).await.unwrap();
-        assert!(answer.contains("Student: hello"), "got: {answer}");
+        assert!(answer.contains("User: hello"), "got: {answer}");
         assert!(answer.contains("earlier"), "got: {answer}");
     }
 
