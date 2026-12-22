@@ -1,6 +1,7 @@
 mod audio;
 mod bot;
 mod config;
+mod dashboard;
 mod db;
 mod error;
 mod i18n;
@@ -28,7 +29,7 @@ async fn main() -> Result<()> {
 
     let cfg = Arc::new(config::Config::load()?);
     info!(
-        "ANUBIS Voice Teacher starting — db={} (local-first, open source)",
+        "ANUBIS Core voice engine starting — db={} (local-first, open source)",
         cfg.database.path
     );
 

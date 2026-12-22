@@ -62,6 +62,9 @@ web, desktop, and game clients.
 - **Streaming WebSocket** — opcode-framed protocol delivering live text
   deltas and audio frames as they are generated, with a browser demo and
   an ES-module client in `assets/`.
+- **Operator dashboard** — embedded dark/gold web UI served by the engine
+  itself at `/dashboard`, with live engine status and a voice/text test
+  panel wired to the real WebSocket protocol. See [Dashboard](#dashboard).
 - **Telegram surface** — commands, inline keyboards, per-user memory,
   teacher mode, credits and Telegram Stars upgrade flow.
 - **Localized UI** — user-facing strings in 10 languages.
@@ -250,6 +253,34 @@ actor, or a permissively licensed sample. In particular:
 Cloning a real person's voice without their consent may violate law and
 platform policy regardless of model license. Don't.
 
+## Dashboard
+
+The engine serves its own operator dashboard — no separate frontend, no
+build step, no external assets. With the engine running, open:
+
+```
+http://127.0.0.1:7600/dashboard
+```
+
+What you get:
+
+- **Engine status** — brain provider, TTS tiers (realistic / Kokoro /
+  Piper fallback), Whisper on/off, Telegram mode, voice catalog size.
+- **Live test panel** — connect to the real `/ws` opcode protocol, pick a
+  language and voice (including `ar_EG-rough-deep-male`), send text, watch
+  the reply stream in, and hear the synthesized voice play back.
+- **Machine endpoints** — `GET /health` (liveness), `GET /status`
+  (status JSON, **no secrets**), `GET /metrics` (Prometheus-style).
+
+The dashboard is a local operator surface with no built-in login: keep the
+server on loopback (the default `127.0.0.1:7600`), set `ANUBIS_WS_TOKEN`
+if you must reach it from elsewhere, and put it behind an authenticated
+TLS reverse proxy before any wider exposure. See
+[SECURITY.md](./SECURITY.md). Microphone input in the dashboard is
+experimental: browsers record WebM/Opus while the Whisper sidecar expects
+WAV.
+
+
 ## Configuration
 
 Non-secret knobs live in `config.toml`; secrets and endpoints are
@@ -311,14 +342,19 @@ MODEL=base ./scripts/whisper.sh   # builds whisper.cpp, serves on :8890
 | Item | Status |
 |---|---|
 | `cargo fmt --check` | ✅ |
-| Test suite (27 tests) | ✅ |
+| Test suite (30 tests) | ✅ |
 | Realistic-TTS sidecar tests (14, stdlib) | ✅ |
 | CI (fmt / clippy / test) | ✅ |
 
 ## License
 
-[MIT](./LICENSE) — model weights and voice recordings you install remain
-under their own licenses; see [Voice licensing](#voice-licensing--read-before-you-ship).
+[MIT](./LICENSE) — Copyright (c) 2026 Neferax / ANUBIS Core contributors.
+Model weights and voice recordings you install remain under their own
+licenses (Chatterbox MIT, XTTS-v2 CPML non-commercial, Kokoro Apache-2.0,
+Piper voices vary per voice); see
+[THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md) and
+[Voice licensing](#voice-licensing--read-before-you-ship).
+Security policy: [SECURITY.md](./SECURITY.md).
 
 ---
 

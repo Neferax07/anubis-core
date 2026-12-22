@@ -57,8 +57,52 @@ pub fn router(state: AppState, cfg: WsServerConfig) -> axum::Router {
     });
     axum::Router::new()
         .route(crate::ws::DEFAULT_PATH, axum::routing::get(ws_upgrade))
+        .route("/", axum::routing::get(dashboard_page))
+        .route("/dashboard", axum::routing::get(dashboard_page))
+        .route("/health", axum::routing::get(health))
+        .route("/status", axum::routing::get(status))
         .route("/metrics", axum::routing::get(metrics_scrape))
         .with_state(shared)
+}
+
+/// Embedded operator dashboard (single HTML file, no external assets).
+async fn dashboard_page() -> axum::response::Response {
+    axum::response::Response::builder()
+        .header("content-type", "text/html; charset=utf-8")
+        .header("cache-control", "no-store")
+        .body(axum::body::Body::from(crate::dashboard::DASHBOARD_HTML))
+        .unwrap()
+}
+
+/// Liveness probe.
+async fn health() -> axum::response::Response {
+    json_response(crate::dashboard::health_json())
+}
+
+/// Engine status JSON for the dashboard. Contains no secrets.
+async fn status(State(shared): State<WsAppState>) -> axum::response::Response {
+    let cfg = &shared.state.config;
+    let inputs = crate::dashboard::StatusInputs {
+        brain_provider: shared.state.noxis.provider().label().to_string(),
+        brain_enabled: shared.state.noxis.enabled(),
+        whisper_enabled: shared.state.whisper.enabled,
+        realistic_tts_configured: !cfg.tts.realistic_url.trim().is_empty(),
+        realistic_tts_model: cfg.tts.realistic_model.clone(),
+        kokoro_configured: !cfg.tts.kokoro_url.trim().is_empty(),
+        telegram_mode: cfg.telegram.mode.clone(),
+        ws_auth_required: shared.cfg.auth_token.is_some(),
+        voice_count: crate::tts::voices::VOICES.len(),
+        language_count: crate::i18n::LANGUAGES.len(),
+    };
+    json_response(crate::dashboard::status_json(&inputs))
+}
+
+fn json_response(value: serde_json::Value) -> axum::response::Response {
+    axum::response::Response::builder()
+        .header("content-type", "application/json")
+        .header("cache-control", "no-store")
+        .body(axum::body::Body::from(value.to_string()))
+        .unwrap()
 }
 
 /// Prometheus-style metrics scrape endpoint.
@@ -74,7 +118,10 @@ async fn metrics_scrape(State(shared): State<WsAppState>) -> axum::response::Res
 pub async fn run_ws_server(state: AppState, cfg: WsServerConfig) -> anyhow::Result<()> {
     let app = router(state, cfg.clone());
     let listener = tokio::net::TcpListener::bind(cfg.bind).await?;
-    info!("ANUBIS WS server listening on ws://{}", cfg.bind);
+    info!(
+        "ANUBIS WS server listening on ws://{} (dashboard: http://{}/dashboard)",
+        cfg.bind, cfg.bind
+    );
     axum::serve(listener, app).await?;
     Ok(())
 }

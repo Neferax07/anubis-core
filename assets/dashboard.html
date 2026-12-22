@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANUBIS CORE — Voice Engine Dashboard</title>
+<style>
+  :root{--bg:#05070c;--panel:#0b1026;--panel2:#0e1430;--gold:#fbbf24;--amber:#f59e0b;
+        --text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--ok:#34d399;--bad:#f87171}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#16204d,var(--bg));
+    color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:28px 32px 8px;max-width:1180px;margin:auto}
+  .mark{width:54px;height:54px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;
+    font-size:28px;color:var(--gold);background:#000}
+  h1{margin:0;font-size:30px;letter-spacing:.14em} h1 span{color:var(--gold)}
+  .sub{color:var(--muted);margin-top:2px}
+  main{max-width:1180px;margin:auto;padding:20px 32px 48px;display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:16px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .card h2{margin:0 0 14px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}.k{color:var(--muted)} .v{font-weight:600;text-align:right}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:7px}
+  .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .wide{grid-column:1/-1}
+  label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}
+  input,select,textarea{width:100%;background:#05070c;color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font:inherit}
+  textarea{min-height:74px;resize:vertical}
+  button{background:var(--gold);color:#111827;border:0;border-radius:10px;padding:10px 18px;
+    font-weight:700;cursor:pointer} button.ghost{background:transparent;color:var(--gold);
+    border:1px solid var(--amber)} button:disabled{opacity:.45;cursor:not-allowed}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  #log{background:#02040a;border:1px solid var(--line);border-radius:12px;padding:14px;height:300px;
+    overflow:auto;white-space:pre-wrap;word-break:break-word;font:13.5px/1.6 ui-monospace,Menlo,monospace}
+  .you{color:#93c5fd}.anubis{color:#fde68a}.sys{color:var(--muted)}.err{color:var(--bad)}
+  .wave{height:34px;display:flex;align-items:center;gap:3px;margin-top:6px}
+  .wave i{flex:1;background:linear-gradient(180deg,var(--gold),var(--amber));border-radius:2px;min-height:3px}
+  footer{max-width:1180px;margin:auto;padding:0 32px 30px;color:var(--muted);font-size:13px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true">&#x13163;</div>
+  <div>
+    <h1>ANUBIS <span>CORE</span></h1>
+    <div class="sub">Local-first Rust voice engine &middot; operator dashboard</div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+  </div>
+</header>
+<main>
+  <section class="card"><h2>Engine status</h2><div id="status"><div class="row"><span class="k">Loading</span><span class="v">/status &hellip;</span></div></div></section>
+  <section class="card"><h2>Brain &amp; voice tiers</h2><div id="brain"></div></section>
+  <section class="card"><h2>Connection</h2>
+    <div class="row"><span class="k">WebSocket</span><span class="v"><span class="dot" id="wsdot"></span><span id="wsstate">disconnected</span></span></div>
+    <label for="token">WS auth token (only if ANUBIS_WS_TOKEN is set; kept in this tab, never stored)</label>
+    <input id="token" type="password" autocomplete="off" placeholder="optional">
+    <label for="lang">Language</label>
+    <select id="lang"><option>en</option><option>ar</option><option>it</option><option>fr</option><option>es</option><option>de</option><option>ru</option><option>hi</option><option>tr</option><option>pt</option></select>
+    <label for="voice">Voice</label>
+    <select id="voice"><option value="ar_EG-rough-deep-male">Rough Deep Male (Egyptian, realistic)</option></select>
+    <div class="btns">
+      <button id="connect">Connect</button>
+      <button id="ping" class="ghost" disabled>Ping</button>
+      <button id="history" class="ghost" disabled>History</button>
+    </div>
+  </section>
+  <section class="card wide"><h2>Live test panel</h2>
+    <div id="log" aria-live="polite"></div>
+    <label for="text">Message to the brain</label>
+    <textarea id="text" placeholder="Type, then Send. The reply streams back as text and synthesized voice."></textarea>
+    <div class="btns">
+      <button id="send" disabled>Send text</button>
+      <button id="mic" class="ghost" disabled>Record voice (experimental)</button>
+      <span class="k" id="hint">Voice input needs the Whisper sidecar; browsers record WebM/Opus while Whisper expects WAV, so treat mic input as experimental.</span>
+    </div>
+    <audio id="player" controls style="width:100%;margin-top:14px;display:none"></audio>
+  </section>
+</main>
+<footer>Local operator surface. No telemetry, no hosted LLM. Keep this server on loopback or behind an authenticated reverse proxy &mdash; see SECURITY.md. Endpoints: <a href="/health">/health</a> &middot; <a href="/status">/status</a> &middot; <a href="/metrics">/metrics</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const wave=$("wave"); for(let i=0;i<48;i++){const b=document.createElement("i");
+  b.style.height=(4+Math.abs(Math.sin(i*.55))*28)+"px"; wave.appendChild(b);}
+const rows=(el,pairs)=>{el.innerHTML=pairs.map(([k,v])=>
+  `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");};
+const on=b=>`<span class="dot ${b?"on":""}"></span>${b?"on":"off"}`;
+fetch("/status").then(r=>r.json()).then(s=>{
+  rows($("status"),[["Engine",s.engine+" v"+s.version],["Status",on(s.status==="ok")],
+    ["Telegram mode",s.telegram.mode],["Whisper input",on(s.whisper.enabled)],
+    ["Languages",s.languages],["Telemetry",on(s.telemetry)]]);
+  rows($("brain"),[["Brain provider",s.brain.provider],["Brain enabled",on(s.brain.enabled)],
+    ["Hosted LLM",on(s.brain.hosted_llm)],
+    ["Realistic TTS",on(s.tts.realistic_configured)+" "+(s.tts.realistic_model||"")],
+    ["Kokoro TTS",on(s.tts.kokoro_configured)],["Piper fallback",on(s.tts.piper_fallback)],
+    ["Voices in catalog",s.tts.voice_count],
+    ["WS auth required",on(s.websocket.auth_required)]]);
+}).catch(e=>{rows($("status"),[["Status","unreachable: "+e]]);});
+
+// Binary opcode protocol: [opcode:u8][length:u32 BE][payload]
+const OP={Hello:0x01,Text:0x02,Voice:0x03,Config:0x04,Ping:0x05,History:0x06};
+let ws=null,audioChunks=[],currentReply=null;
+function frame(op,payload){
+  const body=typeof payload==="string"?new TextEncoder().encode(payload):payload;
+  const buf=new Uint8Array(5+body.length); buf[0]=op;
+  new DataView(buf.buffer).setUint32(1,body.length); buf.set(body,5); return buf;
+}
+function log(cls,text){const d=document.createElement("div");d.className=cls;d.textContent=text;
+  $("log").appendChild(d);$("log").scrollTop=$("log").scrollHeight;return d;}
+function setConnected(c){$("wsdot").className="dot"+(c?" on":"");
+  $("wsstate").textContent=c?"connected":"disconnected";
+  for(const id of["send","ping","history","mic"])$(id).disabled=!c;
+  $("connect").textContent=c?"Disconnect":"Connect";}
+$("connect").onclick=()=>{
+  if(ws){ws.close();return;}
+  ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
+  ws.binaryType="arraybuffer";
+  ws.onopen=()=>{setConnected(true);
+    ws.send(frame(OP.Hello,JSON.stringify({token:$("token").value,lang:$("lang").value,voice:$("voice").value})));
+    log("sys","connected, Hello sent");};
+  ws.onclose=()=>{ws=null;setConnected(false);log("sys","disconnected");};
+  ws.onerror=()=>log("err","WebSocket error");
+  ws.onmessage=ev=>{
+    const buf=new Uint8Array(ev.data); if(buf.length<5)return;
+    const op=buf[0],len=new DataView(buf.buffer,buf.byteOffset).getUint32(1);
+    const payload=buf.slice(5,5+len),text=new TextDecoder().decode(payload);
+    if(op===0x81){try{const j=JSON.parse(text);
+      if(j.voices){$("voice").innerHTML=j.voices.map(v=>`<option>${v}</option>`).join("");
+        const pref=[...$("voice").options].find(o=>o.value==="ar_EG-rough-deep-male");
+        if(pref)$("voice").value=pref.value;}
+      log("sys","Hello ack: protocol v"+j.version+(j.session_id?" session "+j.session_id:""));
+    }catch{log("sys","Hello ack");}}
+    else if(op===0x82){if(!currentReply)currentReply=log("anubis","ANUBIS: ");
+      currentReply.textContent+=text;}
+    else if(op===0x83){audioChunks.push(payload);}
+    else if(op===0x84){try{const j=JSON.parse(text);log("sys","status: "+j.status);
+      if(j.status==="done"&&audioChunks.length){
+        const blob=new Blob(audioChunks,{type:"audio/ogg"});audioChunks=[];
+        const p=$("player");p.src=URL.createObjectURL(blob);p.style.display="block";p.play().catch(()=>{});
+      }}catch{}}
+    else if(op===0x85){log("err","error: "+text);}
+    else if(op===0x86){log("sys","meta: "+text);}
+    else if(op===0x87){log("sys","pong: "+text);}
+    else if(op===0x88){log("sys","history: "+text);}
+    else if(op===0x89){currentReply=null;}
+  };
+};
+function sendConfig(){if(ws)ws.send(frame(OP.Config,
+  JSON.stringify({lang:$("lang").value,voice:$("voice").value})));}
+$("lang").onchange=sendConfig; $("voice").onchange=sendConfig;
+$("send").onclick=()=>{const t=$("text").value.trim();if(!t||!ws)return;
+  log("you","YOU: "+t);currentReply=null;audioChunks=[];
+  ws.send(frame(OP.Text,t));$("text").value="";};
+$("ping").onclick=()=>ws&&ws.send(frame(OP.Ping,""));
+$("history").onclick=()=>ws&&ws.send(frame(OP.History,""));
+let recorder=null,recChunks=[];
+$("mic").onclick=async()=>{
+  if(recorder){recorder.stop();return;}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recorder=new MediaRecorder(stream);recChunks=[];
+    recorder.ondataavailable=e=>recChunks.push(e.data);
+    recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());
+      const buf=new Uint8Array(await new Blob(recChunks).arrayBuffer());
+      log("sys","sending "+buf.length+" audio bytes for transcription (experimental)");
+      if(ws)ws.send(frame(OP.Voice,buf));recorder=null;$("mic").textContent="Record voice (experimental)";};
+    recorder.start();$("mic").textContent="Stop recording";
+  }catch(e){log("err","microphone unavailable: "+e);}
+};
+log("sys","dashboard ready — Connect, then send a message.");
+</script>
+</body>
+</html>
