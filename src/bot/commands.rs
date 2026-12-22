@@ -1,6 +1,7 @@
+#![allow(unreachable_code)]
+
 use teloxide::utils::command::BotCommands;
 
-#[allow(unreachable_code)]
 #[derive(BotCommands, Clone, Debug)]
 #[command(
     rename_rule = "lowercase",
