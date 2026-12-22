@@ -1,108 +1,151 @@
 #!/usr/bin/env python3
-"""Generate the ANUBIS Voice Teacher repo banner (GitHub social preview).
+"""Generate the ANUBIS Core repo banner / GitHub social preview.
 
-Dark, clean, modern banner with a teaching + voice motif: a glowing "grad"
-cap (scholar), an audio waveform, the ANUBIS wordmark and a teacher tagline.
-Pure PIL, no external deps.
+Dark/gold style matching assets/banner.svg: near-black background with a
+warm amber glow, a geometric gold jackal head, the ANUBIS CORE wordmark,
+"Local-first Rust voice engine", a gold waveform, and stack chips
+(Rust, Whisper, realistic TTS, no hosted LLM).
+
+Writes (1280x640 PNG, pure PIL, no other deps):
+  assets/banner.png
+  assets/social-preview.png
+  .github/social-preview.png   (kept identical so the copies never drift)
 """
-from PIL import Image, ImageDraw, ImageFont
+from __future__ import annotations
+
 import math
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1280, 640
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUTS = (
+    ROOT / "assets" / "banner.png",
+    ROOT / "assets" / "social-preview.png",
+    ROOT / ".github" / "social-preview.png",
+)
 
-# ── helpers ───────────────────────────────────────────────────────────────
+NEAR_BLACK = (5, 7, 12)
+GOLD = (251, 191, 36)        # #fbbf24, same as banner.svg
+GOLD_DARK = (146, 104, 10)
+WHITE = (255, 255, 255)
+SLATE = (226, 232, 240)
 
-def lerp(a, b, t):
-    return int(a + (b - a) * t)
+FONT_CANDIDATES_BOLD = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+)
+FONT_CANDIDATES_REG = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+)
 
-def font(sz, path="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
-    return ImageFont.truetype(path, sz)
 
-def font_reg(sz):
-    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", sz)
+def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    for path in FONT_CANDIDATES_BOLD if bold else FONT_CANDIDATES_REG:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default(size=size)  # type: ignore[return-value]
 
-def glow(draw, pos, radius, color, alpha):
-    x, y = pos
-    for r in range(radius, 0, -1):
-        a = int(alpha * (1 - r / radius))
-        draw.ellipse([x - r, y - r, x + r, y + r], fill=(*color, a))
 
-# ── base gradient canvas: deep slate → soft indigo ────────────────────────
+def background() -> Image.Image:
+    """Near-black canvas, warm radial glow right of centre, faint dot grid."""
+    img = Image.new("RGB", (W, H), NEAR_BLACK)
+    px = img.load()
+    cx, cy = W * 0.69, H * 0.47
+    max_d = math.hypot(W, H) * 0.62
+    glow = (58, 42, 8)  # #3a2a08, banner.svg gradient centre
+    for y in range(H):
+        for x in range(W):
+            t = max(0.0, 1.0 - math.hypot(x - cx, y - cy) / max_d)
+            t = t * t
+            px[x, y] = tuple(
+                int(NEAR_BLACK[i] + (glow[i] - NEAR_BLACK[i]) * t) for i in range(3)
+            )
+    dr = ImageDraw.Draw(img, "RGBA")
+    for gy in range(24, H, 48):
+        for gx in range(24, W, 48):
+            dr.ellipse([gx - 1, gy - 1, gx + 1, gy + 1], fill=(*GOLD, 26))
+    return img
 
-img = Image.new("RGB", (W, H), (10, 13, 20))
-dr = ImageDraw.Draw(img, "RGBA")
 
-for y in range(H):
-    t = y / H
-    r = lerp(20, 8, t)
-    g = lerp(24, 10, t)
-    b = lerp(48, 16, t)
-    dr.rectangle([0, y, W, y + 1], fill=(r, g, b))
+# Geometric jackal head, same outline as assets/banner.svg.
+JACKAL = [
+    (150, 470), (185, 360), (170, 190), (215, 90), (255, 210), (320, 120),
+    (345, 235), (430, 300), (520, 345), (535, 375), (455, 385), (420, 430),
+    (360, 445), (330, 520), (250, 520), (225, 470),
+]
+JACKAL_DETAILS = [
+    [(215, 150), (240, 235), (205, 300)],
+    [(320, 175), (335, 250), (300, 300)],
+    [(225, 470), (330, 520)],
+]
 
-# Radial depth glows
-glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-gd = ImageDraw.Draw(glow_layer)
-glow(gd, (int(W * 0.78), int(H * 0.22)), 460, (124, 92, 255), 40)   # violet
-glow(gd, (int(W * 0.20), int(H * 0.80)), 400, (34, 211, 238), 26)    # cyan
-glow(gd, (int(W * 0.60), int(H * 0.90)), 360, (236, 72, 153), 20)    # pink accent
-img = Image.alpha_composite(img.convert("RGBA"), glow_layer)
-dr = ImageDraw.Draw(img, "RGBA")
 
-# ── audio waveform (left motif) ──────────────────────────────────────────
+def draw_jackal(dr: ImageDraw.ImageDraw) -> None:
+    dr.polygon(JACKAL, fill=(10, 12, 20, 255))
+    dr.line([*JACKAL, JACKAL[0]], fill=(*GOLD, 255), width=5, joint="curve")
+    for line in JACKAL_DETAILS:
+        dr.line(line, fill=(*GOLD_DARK, 220), width=4, joint="curve")
+    dr.ellipse([355, 300, 385, 318], fill=(*GOLD, 255))  # eye
 
-WAVE_X, WAVE_Y, WAVE_W = 105, H // 2 + 10, 300
-bar_w, gap, base = 8, 10, 64
-n = int(WAVE_W / (bar_w + gap))
-for i in range(n):
-    xpos = WAVE_X + i * (bar_w + gap)
-    q = (i - n / 2) / (n / 2)
-    hgt = base * (0.5 + 0.5 * abs(1 - abs(q))) * (0.7 + 0.3 * math.sin(i * 1.9))
-    hue = 0.62 if i < n // 2 else 0.78
-    c = (int((0.2 + hue * 0.1) * 255), int((0.75 + (1 - hue) * 0.1) * 255), int(0.92 * 255))
-    top = WAVE_Y - hgt / 2
-    bot = WAVE_Y + hgt / 2
-    dr.rounded_rectangle([xpos, top, xpos + bar_w, bot], radius=bar_w // 2, fill=(*c, 235))
 
-# ── icon: graduate cap (scholar / teacher) ────────────────────────────────
+def draw_waveform(dr: ImageDraw.ImageDraw, x: int, cy: int, width: int) -> None:
+    heights = [20, 50, 80, 40, 90, 54, 74, 30, 86, 46,
+               70, 34, 78, 50, 66, 26, 74, 42, 58, 30]
+    bar_w, gap = 7, 13
+    total = len(heights) * bar_w + (len(heights) - 1) * gap
+    scale = min(1.0, width / total)
+    bx = x
+    for h in heights:
+        hh = h * scale
+        dr.rounded_rectangle(
+            [bx, cy - hh / 2, bx + bar_w, cy + hh / 2],
+            radius=bar_w // 2, fill=(*GOLD, 255),
+        )
+        bx += (bar_w + gap) * scale
 
-icon_x, icon_y = 430, 130
-s = 150  # icon box side
-dr.rounded_rectangle([icon_x, icon_y, icon_x + s, icon_y + s], radius=30, fill=(124, 92, 255, 255))
-# cap mortarboard
-cx, cy = icon_x + s // 2, icon_y + 62
-dr.polygon([(cx - 45, cy), (cx + 45, cy), (cx, cy - 34)], fill=(255, 255, 255, 255))
-# cap base band
-dr.rounded_rectangle([cx - 34, cy, cx + 34, cy + 12], radius=5, fill=(216, 200, 255, 255))
-# tassel
-dr.line([(cx, cy + 12), (cx + 22, cy + 46)], fill=(255, 255, 255, 255), width=4)
-dr.ellipse([cx + 16, cy + 44, cx + 30, cy + 58], fill=(236, 72, 153, 255))
 
-# ── wordmark ─────────────────────────────────────────────────────────────
+def draw_chips(dr: ImageDraw.ImageDraw, x: int, y: int, labels: list[str]) -> None:
+    chip_font = font(23)
+    cx = x
+    for label in labels:
+        tw = dr.textlength(label, font=chip_font)
+        box_w = tw + 36
+        dr.rounded_rectangle(
+            [cx, y, cx + box_w, y + 44], radius=22,
+            fill=(16, 14, 8, 235), outline=(*GOLD_DARK, 255), width=2,
+        )
+        dr.text((cx + 18, y + 8), label, font=chip_font, fill=(*SLATE, 255))
+        cx += box_w + 16
 
-word_x = icon_x + s + 54
-dr.text((word_x, 150), "ANUBIS", font=font(92), fill=(255, 255, 255, 255))
-dr.text((word_x, 268), "VOICE  TEACHER", font=font_reg(40), fill=(180, 210, 255, 255))
-# thin underline accent
-dr.rounded_rectangle([word_x, 322, word_x + 300, 326], radius=2, fill=(236, 72, 153, 255))
 
-# ── tagline ──────────────────────────────────────────────────────────────
+def main() -> None:
+    img = background()
+    dr = ImageDraw.Draw(img, "RGBA")
 
-tag = "Your multilingual AI language teacher —"
-tag2 = "ask, hear it speak, and learn in 10 languages."
-dr.text((90, 430), tag, font=font_reg(34), fill=(210, 220, 240, 255))
-dr.text((90, 474), tag2, font=font(30), fill=(150, 170, 205, 255))
+    draw_jackal(dr)
 
-# ── footer chips ─────────────────────────────────────────────────────────
+    text_x = 590
+    dr.text((text_x, 132), "ANUBIS", font=font(104, bold=True), fill=(*WHITE, 255))
+    dr.text((text_x + 4, 252), "CORE", font=font(104, bold=True), fill=(*GOLD, 255))
+    dr.line([(text_x + 8, 392), (text_x + 170, 392)], fill=(*GOLD, 255), width=5)
+    dr.text(
+        (text_x + 8, 412), "Local-first Rust voice engine",
+        font=font(37), fill=(*SLATE, 255),
+    )
+    draw_waveform(dr, text_x + 10, 505, 620)
+    draw_chips(
+        dr, text_x + 8, 562,
+        ["Rust", "Whisper", "Realistic TTS", "No hosted LLM"],
+    )
 
-chips = ["Rust · bare-metal", "Local LLM", "Piper + Kokoro TTS"]
-cxw = 90
-for label in chips:
-    tw = dr.textlength(label, font=font_reg(24))
-    pad = 22
-    boxw = tw + pad * 2
-    dr.rounded_rectangle([cxw, 540, cxw + boxw, 596], radius=28, fill=(28, 34, 52, 230), outline=(70, 80, 110, 255))
-    dr.text((cxw + pad, 552), label, font=font_reg(24), fill=(180, 220, 235, 255))
-    cxw += boxw + 22
+    for out in OUTPUTS:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out)
+        print(f"wrote {out.relative_to(ROOT)} ({W}x{H})")
 
-img.convert("RGB").save("assets/banner.png")
-print("wrote assets/banner.png")
+
+if __name__ == "__main__":
+    main()

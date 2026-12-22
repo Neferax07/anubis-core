@@ -1,4 +1,5 @@
-/// User-facing strings for ANUBIS Voice Teacher.
+/// User-facing strings for the ANUBIS Core reference application
+/// (the multilingual voice-teacher bot built on the engine).
 pub struct Strings {
     // Core
     pub welcome: &'static str,

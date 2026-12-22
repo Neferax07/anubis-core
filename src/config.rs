@@ -120,11 +120,14 @@ pub struct TtsConfig {
     pub piper_binary: String,
     pub voices_dir: String,
     pub kokoro_url: String,
-    /// Realistic-voice local sidecar (XTTS-v2 / Chatterbox class model
+    /// Realistic-voice local sidecar (Chatterbox by default; XTTS-v2 is an
+    /// optional non-commercial alternative — Chatterbox-class model
     /// wrapped by a small local HTTP server; see src/tts/realistic.rs).
     /// Empty = disabled, Piper/Kokoro keep serving every voice.
     pub realistic_url: String,
-    /// Model name sent to the realistic sidecar ("xtts-v2", "chatterbox", ...).
+    /// Model name sent to the realistic sidecar. Default "chatterbox"
+    /// (matching the sidecar default backend); use "xtts-v2" only when the
+    /// sidecar runs the optional XTTS-v2 backend.
     pub realistic_model: String,
 }
 
@@ -135,7 +138,7 @@ impl Default for TtsConfig {
             voices_dir: "./voices".into(),
             kokoro_url: "http://127.0.0.1:8880".into(),
             realistic_url: String::new(),
-            realistic_model: "xtts-v2".into(),
+            realistic_model: "chatterbox".into(),
         }
     }
 }

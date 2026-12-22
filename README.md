@@ -41,7 +41,7 @@ web, desktop, and game clients.
 |---|---|
 | **Local-first** | Brain, speech synthesis, and transcription run on your hardware. Non-loopback brain URLs are rejected at startup. |
 | **Your logins stay yours** | Optionally drive your own locally installed, locally signed-in Codex or Claude Code CLI as the brain. ANUBIS never sees, stores, or forwards credentials. |
-| **Realistic voices, honest fallbacks** | A realistic local TTS sidecar (XTTS-v2 / Chatterbox class) leads, Kokoro follows, and Piper guarantees the engine always speaks — even on CPU-only hardware. |
+| **Realistic voices, honest fallbacks** | A realistic local TTS sidecar (Chatterbox by default, XTTS-v2 optional) leads, Kokoro follows, and Piper guarantees the engine always speaks — even on CPU-only hardware. |
 | **One core, two doors** | Telegram and streaming WebSocket share identical backend logic: same brain, same voice router, same memory. |
 | **Bare metal, no platform** | One Rust binary, SQLite on disk, `ffmpeg` for audio conversion. No cloud account, no vendor lock-in. |
 
@@ -193,7 +193,8 @@ Speech synthesis routes through three tiers, in order, with automatic
 fallthrough on error:
 
 1. **Realistic sidecar** (optional) — a local HTTP service you run,
-   wrapping an XTTS-v2 / Chatterbox-class model. This is the tier that
+   wrapping a Chatterbox-class model by default (XTTS-v2 optional,
+   non-commercial). This is the tier that
    delivers human-grade Arabic.
 2. **Kokoro** (optional) — neural TTS sidecar, strong in English and
    several European languages; no Arabic.
@@ -228,7 +229,7 @@ Sidecar contract:
 ```
 POST /v1/audio/speech
 { "text": "...", "voice": "ar_EG-rough-deep-male", "language": "ar",
-  "model": "xtts-v2", "format": "wav" }  ->  WAV bytes
+  "model": "chatterbox", "format": "wav" }  ->  WAV bytes
 ```
 
 The bundled sidecar maps each preset id to
@@ -293,7 +294,7 @@ environment variables (see `.env.example`).
 | `ANUBIS_BRAIN_COMMAND` | Agent CLI program for `custom` (or override for codex/claude) |
 | `ANUBIS_LLM_URL` | Loopback llama.cpp / Ollama endpoint for `local` (empty disables the brain; non-loopback rejected) |
 | `ANUBIS_REALISTIC_TTS_URL` | Realistic-voice sidecar (optional; empty = disabled) |
-| `ANUBIS_REALISTIC_TTS_MODEL` | Model name sent to the realistic sidecar (default `xtts-v2`) |
+| `ANUBIS_REALISTIC_TTS_MODEL` | Model name sent to the realistic sidecar (default `chatterbox`; `xtts-v2` only with the optional XTTS-v2 backend) |
 | `ANUBIS_KOKORO_URL` | Kokoro TTS sidecar (optional) |
 | `ANUBIS_WHISPER_URL` | whisper.cpp sidecar for voice input (optional) |
 | `ANUBIS_TELEGRAM_MODE` | `poll` (default) or `webhook` |
@@ -329,7 +330,7 @@ MODEL=base ./scripts/whisper.sh   # builds whisper.cpp, serves on :8890
 
 ## Roadmap
 
-- [x] Reference realistic-TTS sidecar wrapper (XTTS-v2 and Chatterbox)
+- [x] Reference realistic-TTS sidecar wrapper (Chatterbox default, XTTS-v2 optional)
       with one-command local setup (`sidecars/realistic-tts/`)
 - [ ] Streaming partial audio over WebSocket during synthesis
 - [ ] More realistic presets and per-language reference packs

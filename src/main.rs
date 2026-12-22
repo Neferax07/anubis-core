@@ -36,8 +36,8 @@ async fn main() -> Result<()> {
     let database = db::Database::open(&cfg.database.path, cfg.database.pool_max)?;
     let database = Arc::new(database);
 
-    // TTS router, best voice first: realistic local sidecar (XTTS-v2 /
-    // Chatterbox class, Arabic-capable) -> Kokoro -> Piper (fast CPU
+    // TTS router, best voice first: realistic local sidecar (Chatterbox
+    // by default, XTTS-v2 optional; Arabic-capable) -> Kokoro -> Piper (fast CPU
     // fallback). Every engine is local; no hosted TTS.
     let mut engines: Vec<Box<dyn tts::engine::TtsEngine>> = Vec::new();
     let mut engine_names: Vec<&str> = Vec::new();

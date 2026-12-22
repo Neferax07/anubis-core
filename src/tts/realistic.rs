@@ -5,7 +5,8 @@ use std::path::PathBuf;
 
 /// Realistic-voice TTS via a LOCAL HTTP sidecar, following the same pattern
 /// as the Kokoro and whisper sidecars. The sidecar wraps a realistic
-/// neural model that is strong in Arabic (XTTS-v2 class, or Chatterbox),
+/// neural model that is strong in Arabic (Chatterbox by default;
+/// XTTS-v2 is an optional non-commercial alternative),
 /// which Kokoro does not cover and Piper only covers robotically.
 ///
 /// Why a sidecar instead of bundling a model: realistic models are large,
@@ -20,7 +21,7 @@ use std::path::PathBuf;
 /// default config leaves this disabled):
 ///   POST {base_url}/v1/audio/speech
 ///   { "text": "...", "voice": "<preset id>", "language": "ar",
-///     "model": "xtts-v2", "format": "wav" }
+///     "model": "chatterbox", "format": "wav" }
 ///   -> WAV bytes
 /// The sidecar maps the preset id to its reference recording / speaker
 /// embedding, e.g. "ar_EG-rough-deep-male" -> references/rough-deep-male.wav

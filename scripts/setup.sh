@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ANUBIS Voice Teacher — local model + sidecar setup (fully offline-capable).
+# ANUBIS Core — local model + sidecar setup (fully offline-capable).
 # Downloads only OPEN-SOURCE, PERMISSIVELY-LICENSED components:
 #   • Piper (MIT) voice models
 #   • Kokoro (Apache-2.0) via a tiny local server

@@ -1,8 +1,9 @@
 //! Message / command / callback handlers.
 //!
-//! ANUBIS Voice Teacher — the user-facing surface is intentionally small and
-//! focused: ask your teacher, hear it speak, pick a voice + language, and
-//! toggle teacher mode.
+//! ANUBIS Core reference application (voice-teacher bot) — the
+//! user-facing surface is intentionally small and focused: ask your
+//! teacher, hear it speak, pick a voice + language, and toggle
+//! teacher mode.
 
 use super::{keyboards, AppState, PendingAction, PromptKind};
 use crate::bot::commands::Command;

@@ -185,7 +185,7 @@ pub const VOICES: &[VoiceMeta] = &[
         name: "Faber",
         gender: "male",
     },
-    // ── Realistic local sidecar presets (XTTS-v2 / Chatterbox class) ─────
+    // ── Realistic local sidecar presets (Chatterbox default) ─────────────
     // Served only when ANUBIS_REALISTIC_TTS_URL points at the user's local
     // sidecar with a reference recording they own. Piper stays the fast
     // fallback (see fallback_voice_id).

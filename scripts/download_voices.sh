@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Download official Piper ONNX voice models (from rhasspy/piper-voices)
-# so every voice in the ANUBIS teacher catalogue works with zero user setup.
+# so every voice in the ANUBIS Core voice catalogue works with zero user setup.
 # Usage: ./scripts/download_voices.sh [voices_dir]
 set -euo pipefail
 
