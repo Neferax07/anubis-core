@@ -38,3 +38,11 @@ piper.exe
 .claude/
 AGENTS.md
 CLAUDE.md
+
+# Realistic-TTS sidecar: reference recordings, venvs, model caches
+/sidecars/realistic-tts/references/*
+!/sidecars/realistic-tts/references/.gitkeep
+!/sidecars/realistic-tts/references/README.md
+/sidecars/realistic-tts/.venv-*/
+/sidecars/realistic-tts/config.json
+__pycache__/

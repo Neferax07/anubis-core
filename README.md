@@ -206,11 +206,18 @@ fallthrough on error:
 | `ar_EG-warm-female` | Warm Egyptian female |
 | `en_US-rough-deep-male` | Rough, deep American male |
 
-Enable the tier and choose the model name your sidecar expects:
+A reference sidecar ships in this repo at
+[`sidecars/realistic-tts/`](sidecars/realistic-tts/README.md)
+(Chatterbox by default, XTTS-v2 optional, loopback-only). Add a
+reference recording you own, start it, and point ANUBIS at it — keeping
+the model name in sync with the backend you chose:
 
 ```bash
+cd sidecars/realistic-tts
+# add references/ar_EG-rough-deep-male.wav (5-15 s, clean, your rights)
+./run.sh                                     # chatterbox on 127.0.0.1:8020
 export ANUBIS_REALISTIC_TTS_URL="http://127.0.0.1:8020"
-export ANUBIS_REALISTIC_TTS_MODEL="xtts-v2"   # or "chatterbox"
+export ANUBIS_REALISTIC_TTS_MODEL="chatterbox"   # or "xtts-v2"
 ```
 
 Sidecar contract:
@@ -221,10 +228,11 @@ POST /v1/audio/speech
   "model": "xtts-v2", "format": "wav" }  ->  WAV bytes
 ```
 
-Map each preset id to a reference recording inside your sidecar (for
-example `ar_EG-rough-deep-male` → `references/rough-deep-male.wav`). Any
-small local HTTP wrapper around the model works; keep it bound to
-loopback. If the sidecar is down, realistic presets automatically fall
+The bundled sidecar maps each preset id to
+`references/<preset>.wav` (configurable per preset; see its README for
+recording guidance). Any other small local HTTP wrapper implementing
+the same contract works too; keep it bound to loopback. If the sidecar
+is down or a reference is missing, realistic presets automatically fall
 back to their Piper voice.
 
 ### Voice licensing — read before you ship
@@ -269,9 +277,14 @@ MODEL=base ./scripts/whisper.sh   # builds whisper.cpp, serves on :8890
 
 ## Honest limitations
 
-- **The realistic sidecar server is not in this repo.** ANUBIS ships the
-  client and the contract; you provide a small local wrapper, the model,
-  and a reference recording. Without it, Kokoro/Piper serve everything.
+- **Realistic voices still need your model and reference recording.**
+  The reference sidecar server is in this repo
+  (`sidecars/realistic-tts/`), but model weights and voice recordings
+  are never bundled: you install the backend (Chatterbox or XTTS-v2,
+  under their own licenses) and supply a reference WAV you have rights
+  to. Real-model voice quality is therefore not verified by this repo's
+  tests, which exercise the HTTP contract against a fake test backend.
+  Without the sidecar running, Kokoro/Piper serve everything.
 - **CLI brains don't stream token-by-token** and inherit the latency and
   rate limits of the CLI you point at. They also require that CLI to be
   installed and signed in on the same machine.
@@ -285,8 +298,8 @@ MODEL=base ./scripts/whisper.sh   # builds whisper.cpp, serves on :8890
 
 ## Roadmap
 
-- [ ] Reference realistic-TTS sidecar wrapper (XTTS-v2 and Chatterbox)
-      with one-command local setup
+- [x] Reference realistic-TTS sidecar wrapper (XTTS-v2 and Chatterbox)
+      with one-command local setup (`sidecars/realistic-tts/`)
 - [ ] Streaming partial audio over WebSocket during synthesis
 - [ ] More realistic presets and per-language reference packs
 - [ ] Official Muse provider slot activation if/when Meta ships a
@@ -299,6 +312,7 @@ MODEL=base ./scripts/whisper.sh   # builds whisper.cpp, serves on :8890
 |---|---|
 | `cargo fmt --check` | ✅ |
 | Test suite (27 tests) | ✅ |
+| Realistic-TTS sidecar tests (14, stdlib) | ✅ |
 | CI (fmt / clippy / test) | ✅ |
 
 ## License

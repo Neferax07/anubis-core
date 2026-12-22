@@ -1,0 +1,6 @@
+# Chatterbox backend (default). Chatterbox is MIT-licensed.
+# Install into a dedicated virtual environment; this pulls in PyTorch.
+# Model weights download on first use from the upstream project and stay
+# on your machine under their own license. Nothing is bundled in this repo.
+chatterbox-tts
+torchaudio

@@ -1,0 +1,6 @@
+# XTTS-v2 backend (optional alternative).
+# WARNING: XTTS-v2 model weights are licensed under CPML -- NON-COMMERCIAL
+# use only. Read the upstream license before installing or shipping.
+# Model weights download on first use and stay on your machine.
+# Nothing is bundled in this repo.
+TTS
